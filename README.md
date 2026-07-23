@@ -18,3 +18,11 @@ Input-target pairs: Build input-target pairs from the tokenized data
 Batching: Use fixed-size batches to train the model efficiently on CPU with JAX and jit compilation.
 
 - Training
+
+```sh
+uv run -m gtp.training
+
+or
+
+python -m gtp.training
+```

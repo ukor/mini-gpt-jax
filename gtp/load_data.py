@@ -3,8 +3,7 @@
 
 import grain.python as pygrain
 
-from gtp.model_options import TOKENIZER
-
+from .model_options import TOKENIZER
 from .story_dataset import StoryDataset
 
 
