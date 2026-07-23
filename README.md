@@ -58,6 +58,7 @@ python gui.py
 ## Goal 
 The goal of this project include 
 
-- To help me build a very basic understanding of how GPT models work.
+- To help me build a very basic understanding of how GPT archetecture and how it come together.
+- build a mental model for learning JAX
 - Serve the Model and learn about hosting and scaling the model.
 - Learn about storage and infrastructure.
