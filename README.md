@@ -6,9 +6,9 @@ The model is trained from the substract of short stories from the [TinyStories d
 ## Architecture 
 
 - LLM
-embeddings -> transformer -> model
+embeddings -> transformer -> model output
 
-- Training (data pipeline)
+- Data pipeline
 Tokenization -> Batching -> Dataset Structure
 
 Tokenizer: Convert raw text into model ready traing examples
@@ -16,3 +16,5 @@ Tokenizer: Convert raw text into model ready traing examples
 Input-target pairs: Build input-target pairs from the tokenized data
 
 Batching: Use fixed-size batches to train the model efficiently on CPU with JAX and jit compilation.
+
+- Training
