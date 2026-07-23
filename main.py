@@ -1,7 +1,15 @@
-import flax.nnx as nnx
 import tiktoken
 
 from gtp.model import MiniGPT
+from gtp.model_options import (
+    EMBEDING_DIMENSION,
+    FEED_FORWARD_DIMENSION,
+    MAX_LEN,
+    NUMBER_HEADS,
+    NUMBER_TRANSFORMER_BLOCK,
+    RINGS,
+    VOCABULARY_SIZE,
+)
 
 
 def main():
@@ -13,13 +21,13 @@ def main():
     print(f"Vocab size: {vocab_size}")
 
     model = MiniGPT(
-        maxlen=128,
-        vocab_size=vocab_size,
-        embed_dim=192,
-        num_heads=6,
-        feed_forward_dim=512,
-        num_transformer_blocks=6,
-        rngs=nnx.Rngs(0),
+        maxlen=MAX_LEN,
+        vocab_size=VOCABULARY_SIZE,
+        embed_dim=EMBEDING_DIMENSION,
+        num_heads=NUMBER_HEADS,
+        feed_forward_dim=FEED_FORWARD_DIMENSION,
+        num_transformer_blocks=NUMBER_TRANSFORMER_BLOCK,
+        rngs=RINGS,
     )
     print(vars(model))
 
