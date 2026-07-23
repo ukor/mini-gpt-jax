@@ -22,8 +22,8 @@ text_dl, batches_per_epoch = load_and_preprocess_data(
     file_path=Path("TinyStories-1000.txt"),
     batch_size=32,
     maxlen=MAX_LEN,
-    max_stories=100,
-    shuffle=False,
+    max_stories=10_000,
+    shuffle=True,
     seed=42,
 )
 
@@ -45,7 +45,7 @@ def loss_fn(model, batch):
     return loss, logits
 
 
-num_epochs = 3
+num_epochs = 20
 total_steps = batches_per_epoch * num_epochs
 warmup_steps = max(1, total_steps // 10)  # 10% warmup
 print(f"Total training steps: {total_steps:,}")
@@ -108,7 +108,7 @@ for epoch in range(num_epochs):
 
 
 # save model checkpoint
-checkpoint_path = Path.cwd() / "small_checkpoint.orbax"
+checkpoint_path = Path.cwd() / "model_checkpoint.orbax"
 
 checkpointer = ocp.PyTreeCheckpointer()
 
